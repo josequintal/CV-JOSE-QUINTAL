@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300&family=Inter:wght@300;400;600&display=swap');
+
+:root{
+  --bg: #f3e6d09c;
+  --card: #ffffff;
+  --muted: #6b7280; 
+  --accent: #0f172a; 
+  --accent-2: #0b5cff; 
+  --border: #363744;
+  --radius: 12px;
+  --max-width: 980px;
+  --gap: 1.25rem;
+}
+
+*{box-sizing: border-box}
+html,body{height:1000px}
+body{
+  margin:10px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, var(--bg), #f3e6d09c 60%);
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  padding:2.5rem 1rem;
+  display:flex;
+  justify-content:center;
+}
+
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:0 8px 30px rgba(16,24,40,0.08);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap:var(--gap);
+}
+
+header{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:1.6rem 2rem;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(90deg, rgba(11,92,255,0.04), transparent);
+  position: relative;
+  
+}
+
+header h1{
+  margin:0;
+  font-family: 'Merriweather', Georgia, serif;
+  font-size:1.6rem;
+  color:var(--accent);
+  white-space: nowrap;
+}
+
+.track{ 
+display:block;
+color:var();
+font-weight:6;
+font-size:0.9rem;
+margin-top:0.2rem;
+
+}
+
+header img{
+  width:284px;
+  height:284px;
+  object-fit:cover;
+  border-radius:999px;
+  border:3px solid #fff;
+  box-shadow:0 6px 18px rgba(15,23,42,0.12);
+  position: absolute;
+  bottom: 100px; 
+  right: 105px; 
+}
+
+nav{
+  padding:1.25rem 2rem;
+  border-right:1px solid var(--border);
+  background:transparent;
+}
+nav ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.6rem}
+nav a{
+  text-decoration:none;
+  color:var(--accent);
+  font-weight:600;
+  font-size:0.95rem;
+}
+nav a:hover{color:var(--accent-2)}
+
+main{
+  padding:1.5rem 2rem;
+}
+
+section{margin-bottom:1.1rem}
+section h2{
+  font-family:'Merriweather', serif;
+  font-size:1.1rem;
+  margin:0 0 0.5rem 0;
+  color:var(--accent);
+}
+
+section h3{margin:0 0 0.5rem 0;font-size:0.98rem;color:#0b1220}
+
+p{color:var(--muted);margin:0 0 0.85rem 0}
+
+article{margin-bottom:0.8rem}
+
+ul{margin:0 0 0.9rem 1.1rem;padding:0}
+ul li{margin:0.35rem 0;color:var(--muted)}
+
+
+aside{
+  padding:1.5rem 1.6rem;
+}
+
+aside h2{font-size:1rem;margin-top:0}
+aside ul{padding:0;margin:0;list-style:none}
+aside li{margin:0.5rem 0;color:var(--muted);font-weight:600}
+aside a{color:var(--accent-2);text-decoration:none}
+
+footer{
+  grid-column:1 / -1;
+  padding:1.25rem 2rem;
+  border-top:1px solid var(--border);
+  background:transparent;
+}
+
+.badge{
+  display:inline-block;
+  background:linear-gradient(180deg,#f3f4f6,#ffffff);
+  padding:0.25rem 0.5rem;
+  border-radius:8px;
+  border:1px solid var(--border);
+  font-size:0.8rem;
+  color:var(--muted);
+}
+
+a.button{
+  display:inline-block;
+  padding:0.55rem 0.85rem;
+  border-radius:10px;
+  background:transparent;
+  border:1px solid var(--accent-2);
+  color:var(--accent-2);
+  text-decoration:none;
+  font-weight:600;
+}
+
+a.button:hover{background:rgba(11,92,255,0.06)}
+
+
+@media (max-width:880px){
+  .container{grid-template-columns:1fr; padding:0}
+  header{padding:1rem}
+  nav{order:2;border-right:0;border-top:1px solid var(--border);padding:1rem}
+  aside{order:3}
+  main{order:1}
+  header img{width:72px;height:72px}
+}
+
+
+@media print{
+  body{background:white;padding:0}
+  .container{box-shadow:none;border-radius:0}
+  nav, header img{display:none}
+  *{accent-color:exact}
+}
+
+
+:focus{outline:2px solid rgba(11,92,255,0.12);outline-offset:3px}
+
+
+mark{background:transparent;color:var(--accent-2);font-weight:700;padding:0.05rem 0.2rem;border-radius:4px}
+
+
+footer img{max-width:240px;height:auto;border-radius:6px;border:1px solid var(--border);box-shadow:0 6px 18px rgba(2,6,23,0.06);margin-top:0.6rem}
+
